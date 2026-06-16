@@ -1,15 +1,16 @@
 # Render Blueprint – https://docs.render.com/blueprint-spec
-# Deploys Dentistree as a Node.js Web Service.
+# Deploys Dentistree as a Static Site.
 
 services:
   - type: web
     name: dentistree
-    runtime: node
-    plan: free
+    runtime: static
     buildCommand: npm install && npm run build
-    startCommand: npm run start
+    staticPublishPath: ./dist
     envVars:
       - key: NODE_VERSION
         value: "22"
-      - key: NODE_ENV
-        value: production
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
