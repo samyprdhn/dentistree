@@ -1,0 +1,15 @@
+# Render Blueprint – https://docs.render.com/blueprint-spec
+# Deploys Dentistree as a Node.js Web Service.
+
+services:
+  - type: web
+    name: dentistree
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
