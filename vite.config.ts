@@ -11,4 +11,7 @@ export default defineConfig({
     tanstackStart(),
     react(),
   ],
+  preview: {
+    allowedHosts: ["dentistree.onrender.com"],
+  },
 });
